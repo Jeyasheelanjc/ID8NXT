@@ -1,0 +1,198 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Visit — Field Visit Logger</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="720f149885c7c418===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F4FD8',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCE1FF',
+        'on-primary-container': '#001551',
+        'secondary': '#4D5B94',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EFEFFF',
+        'on-secondary-container': '#04164D',
+        'success': '#157F3B',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#002109',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#331200',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#410002',
+        'background': '#F7F8FA',
+        'on-background': '#1A1B23',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A1B23',
+        'surface-container-low': '#F3F2FE',
+        'surface-container': '#EDEDF8',
+        'surface-container-high': '#E8E7F3',
+        'surface-variant': '#E0E1F4',
+        'on-surface-variant': '#434655',
+        'outline': '#747686',
+        'outline-variant': '#C4C5D7',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-background flex flex-col relative">
+    <!-- Contextual Task Header (Back button, no bottom nav) -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin py-gutter-md flex items-center gap-gutter-md">
+      <a href="../today/Today.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Today" class="inline-flex items-center justify-center w-[48px] h-[48px] rounded-full bg-surface border border-outline-variant text-on-surface hover:bg-surface-container-low">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <div>
+        <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Add visit</h1>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Saves locally first, syncs in background</p>
+      </div>
+    </header>
+
+    <!-- Main Form -->
+    <main class="flex-1 px-page-margin py-gutter-lg pb-[104px] flex flex-col gap-gutter-xl">
+      <form id="add-visit-form" class="flex flex-col gap-gutter-xl" onsubmit="event.preventDefault();">
+        <!-- Shop Name -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Shop name *</span>
+          <input type="text" required placeholder="e.g. Sri Murugan Stores" aria-describedby="shop-name-hint" class="min-h-[48px] w-full rounded-md bg-surface border border-outline-variant px-gutter-lg py-gutter-md font-body text-body-lg text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          <span id="shop-name-hint" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Enter the store or outlet name</span>
+        </label>
+
+        <!-- OutcomeSelector -->
+        <fieldset class="flex flex-col gap-gutter-sm">
+          <legend class="font-label text-label-lg text-on-surface mb-gutter-xs" data-design-text-token="label-lg">Visit outcome *</legend>
+          <div class="grid grid-cols-2 gap-gutter-sm" id="outcome-grid">
+            <button type="button" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" class="outcome-chip inline-flex items-center justify-center gap-gutter-xs min-h-[48px] px-gutter-md rounded-md bg-primary-container text-on-primary-container border border-primary font-label text-label-lg">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-lg">Order placed</span>
+            </button>
+            <button type="button" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="outcome-chip inline-flex items-center justify-center gap-gutter-xs min-h-[48px] px-gutter-md rounded-md bg-surface text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container-low">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event_repeat</span>
+              <span data-design-text-token="label-lg">Follow up</span>
+            </button>
+            <button type="button" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="outcome-chip inline-flex items-center justify-center gap-gutter-xs min-h-[48px] px-gutter-md rounded-md bg-surface text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container-low">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove_shopping_cart</span>
+              <span data-design-text-token="label-lg">No order</span>
+            </button>
+            <button type="button" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="outcome-chip inline-flex items-center justify-center gap-gutter-xs min-h-[48px] px-gutter-md rounded-md bg-surface text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container-low">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">storefront</span>
+              <span data-design-text-token="label-lg">Shop closed</span>
+            </button>
+          </div>
+        </fieldset>
+
+        <!-- Note -->
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Note (optional)</span>
+          <textarea rows="3" placeholder="Delivery timing, stock levels, or follow-up details..." class="w-full rounded-md bg-surface border border-outline-variant px-gutter-lg py-gutter-md font-body text-body-lg text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"></textarea>
+        </label>
+
+        <!-- Optional Photo Picker -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Shop photo (optional)</span>
+          <button type="button" class="w-full min-h-[72px] rounded-md bg-surface border border-dashed border-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md hover:bg-surface-container-low text-left">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-[44px] h-[44px] rounded-md bg-surface-container-low text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add_a_photo</span>
+              </span>
+              <div>
+                <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Attach shop photo</p>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Camera or gallery · Stored on device</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant text-[20px]" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+      </form>
+    </main>
+
+    <!-- Sticky Bottom Submit Bar -->
+    <footer class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-surface border-t border-outline-variant px-page-margin py-gutter-md">
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" form="add-visit-form" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-xl py-gutter-md rounded-md bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">save</span>
+        <span data-design-text-token="label-lg">Save visit</span>
+      </button>
+    </footer>
+  </div>
+
+  <script>
+    document.querySelectorAll('.outcome-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.outcome-chip').forEach((c) => {
+          c.setAttribute('aria-pressed', 'false');
+          c.classList.remove('bg-primary-container', 'text-on-primary-container', 'border-primary');
+          c.classList.add('bg-surface', 'text-on-surface', 'border-outline-variant');
+        });
+        chip.setAttribute('aria-pressed', 'true');
+        chip.classList.remove('bg-surface', 'text-on-surface', 'border-outline-variant');
+        chip.classList.add('bg-primary-container', 'text-on-primary-container', 'border-primary');
+      });
+    });
+  </script>
+
+
+</body></html>

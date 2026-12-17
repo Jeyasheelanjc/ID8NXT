@@ -1,0 +1,260 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Today — Field Visit Logger</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="720f149885c7c418===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F4FD8',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCE1FF',
+        'on-primary-container': '#001551',
+        'secondary': '#4D5B94',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EFEFFF',
+        'on-secondary-container': '#04164D',
+        'success': '#157F3B',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#002109',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#331200',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#410002',
+        'background': '#F7F8FA',
+        'on-background': '#1A1B23',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A1B23',
+        'surface-container-low': '#F3F2FE',
+        'surface-container': '#EDEDF8',
+        'surface-container-high': '#E8E7F3',
+        'surface-variant': '#E0E1F4',
+        'on-surface-variant': '#434655',
+        'outline': '#747686',
+        'outline-variant': '#C4C5D7',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-background flex flex-col relative">
+    <!-- Top App Bar -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin py-gutter-md flex items-center justify-between">
+      <div>
+        <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Today</h1>
+        <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">Thu, Dec 17, 2026</p>
+      </div>
+      <a href="../sync-center/SyncCenter.html" class="inline-flex items-center gap-gutter-xs min-h-[48px] px-gutter-md rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">cloud_done</span>
+        <span data-design-text-token="label-sm">Online</span>
+      </a>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-lg pb-[96px] flex flex-col gap-gutter-lg">
+      <!-- Connection Banner -->
+      <section aria-label="Connection status" class="bg-surface border border-outline-variant rounded-md px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-success text-[20px]" aria-hidden="true">wifi</span>
+          <div>
+            <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Connected</p>
+            <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">Last sync 09:43 AM</p>
+          </div>
+        </div>
+        <a href="../unsynced/Unsynced.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+          <span data-design-text-token="label-sm">2 pending</span>
+        </a>
+      </section>
+
+      <!-- Summary Counts -->
+      <section aria-label="Today summary" class="grid grid-cols-3 gap-gutter-sm items-stretch">
+        <article data-component-id="card-summary-total" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between h-full">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Total</span>
+          <span class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">5</span>
+        </article>
+        <article data-component-id="card-summary-synced" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between h-full">
+          <span class="font-label text-label-sm text-success" data-design-text-token="label-sm">Synced</span>
+          <span class="font-headline text-headline-lg text-success tabular-nums" data-design-text-token="headline-lg">3</span>
+        </article>
+        <article data-component-id="card-summary-unsynced" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between h-full">
+          <span class="font-label text-label-sm text-warning" data-design-text-token="label-sm">Unsynced</span>
+          <span class="font-headline text-headline-lg text-warning tabular-nums" data-design-text-token="headline-lg">2</span>
+        </article>
+      </section>
+
+      <!-- Visits List -->
+      <section aria-label="Today&#39;s visits" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Recent visits</h2>
+          <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">5 logged</span>
+        </div>
+
+        <!-- Visit 1: Synced -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Sri Murugan Stores</h3>
+              <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">09:42 AM · Order placed</p>
+            </div>
+            <span data-component-id="chip-sync-synced" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-sm">Synced</span>
+            </span>
+          </header>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Wants delivery Friday before noon.</p>
+        </article>
+
+        <!-- Visit 2: Sync Failed -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Lakshmi Provision Mart</h3>
+              <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">09:15 AM · Follow up</p>
+            </div>
+            <span data-component-id="chip-sync-failed" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm shrink-0">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">error</span>
+              <span data-design-text-token="label-sm">Sync failed</span>
+            </span>
+          </header>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Owner asked to return with revised price list.</p>
+        </article>
+
+        <!-- Visit 3: Pending Sync -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Kaveri Super Market</h3>
+              <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">08:48 AM · Order placed</p>
+            </div>
+            <span data-component-id="chip-sync-pending" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm shrink-0">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+              <span data-design-text-token="label-sm">Pending sync</span>
+            </span>
+          </header>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">12 cases mineral water, 6 cartons biscuits.</p>
+        </article>
+
+        <!-- Visit 4: Synced -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Anand Medical &amp; General</h3>
+              <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">08:20 AM · No order</p>
+            </div>
+            <span data-component-id="chip-sync-synced" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-sm">Synced</span>
+            </span>
+          </header>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Stocked through next week.</p>
+        </article>
+
+        <!-- Visit 5: Synced -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Balaji Traders</h3>
+              <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">07:55 AM · Shop closed</p>
+            </div>
+            <span data-component-id="chip-sync-synced" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-sm">Synced</span>
+            </span>
+          </header>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Shutter down, will revisit afternoon.</p>
+        </article>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-surface border-t border-outline-variant px-gutter-sm py-gutter-xs grid grid-cols-5 items-center">
+      <a href="../today/Today.html" aria-current="page" class="flex flex-col items-center justify-center min-h-[48px] gap-gutter-xs text-primary">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">today</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Today</span>
+      </a>
+      <a href="../unsynced/Unsynced.html" class="flex flex-col items-center justify-center min-h-[48px] gap-gutter-xs text-on-surface-variant hover:text-on-surface relative">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">cloud_off</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Unsynced</span>
+      </a>
+      <div class="flex items-center justify-center">
+        <a href="../add-visit/AddVisit.html" aria-label="Add visit" class="w-[52px] h-[52px] rounded-full bg-primary text-on-primary flex items-center justify-center shadow-md hover:opacity-90">
+          <span class="material-symbols-outlined text-[26px]" aria-hidden="true">add</span>
+        </a>
+      </div>
+      <a href="../reports/Reports.html" class="flex flex-col items-center justify-center min-h-[48px] gap-gutter-xs text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">assessment</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Reports</span>
+      </a>
+      <a href="../sync-center/SyncCenter.html" class="flex flex-col items-center justify-center min-h-[48px] gap-gutter-xs text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">sync</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Sync</span>
+      </a>
+    </nav>
+  </div>
+
+
+</body></html>
